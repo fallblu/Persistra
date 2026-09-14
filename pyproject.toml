@@ -1,0 +1,80 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "persistra"
+version = "0.1.0"
+description = "Financial data and causal research helpers"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "James Mallette", email = "jamesmallmw@gmail.com" }]
+keywords = ["economic-data", "finance", "market-data", "quantitative-research"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+dependencies = [
+    "exchange-calendars>=4.13.2,<5",
+    "numpy>=2.5,<2.8",
+    "pandas>=3,<4",
+    "pyarrow>=25,<26",
+    "requests>=2.33,<3",
+    "scipy>=1.18.1,<2",
+    "tzdata>=2025.2",
+]
+
+[project.urls]
+Source = "https://github.com/fallblu/persistra"
+
+[dependency-groups]
+dev = [
+    "pyright==1.1.411",
+    "pytest>=9.0.3,<10",
+    "ruff>=0.12,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/persistra"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/.python-version",
+    "/LICENSE",
+    "/Makefile",
+    "/README.md",
+    "/docs/conventions.md",
+    "/docs/examples.md",
+    "/pyproject.toml",
+    "/src",
+    "/tests",
+    "/uv.lock",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'linux'"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.12"
+pythonPlatform = "Linux"
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
